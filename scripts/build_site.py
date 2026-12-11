@@ -184,6 +184,9 @@ def topic_pages():
         base('insights/'+key+'.html',t['label']+' Guides for Marketplace Teams | Simple Consulting',t['description'],body,schema)
 def home():
     src=(ROOT/'content/homepage.src').read_text()
+    person_old=re.search(r'\{"@type": "Person"[^{}]*(?:\{[^{}]*\}[^{}]*)*\}',src)
+    assert person_old and src.count('"@type": "Person"')==1
+    src=src.replace(person_old.group(0),json.dumps(PERSON_SCHEMA,ensure_ascii=False).replace('</','<\\/'))
     block=('<section class="section results-section" id="results" aria-labelledby="results-title"><div class="wrap reveal">'
            '<div class="section-intro"><div><p class="label">Results</p><h2 id="results-title">Brands I’ve helped grow.</h2></div>'
            '<p>Hands-on work across listings, search and advertising.</p></div>'+results_block()+'</div></section>')
@@ -580,6 +583,9 @@ def about():
 def llms_txt():
     services=''.join(f"- [{s['label']}]({SITE}/{s['slug']}.html): {s['fit']}\n" for s in SERVICES)
     results=''.join(f"- {a}: {b} Channels: {c}.\n" for a,b,c in RESULTS)
+    # Marketplace guides: the posts tied to the core Amazon, Walmart and reimbursement services.
+    guide_posts=sorted([p for p in POSTS if p.get('service') in ('amazon','walmart','reimbursement')],key=lambda p:(modified_date(p),postdate(p)),reverse=True)
+    guides=''.join(f"- [{p['title']}]({SITE}/blog/{p['slug']}.html): {p['blurb']} ({'Updated' if modified_date(p)>postdate(p) else 'Published'} {human_date(modified_date(p))}.)\n" for p in guide_posts)
     text=f"""# Simple Consulting
 
 > Simple Consulting is a Toronto e-commerce and marketplace consultancy run by Scott Nguyen. It provides hands-on Amazon, Walmart, Best Buy, Costco and Shopify channel management for brands, manufacturers and distributors in Canada and the US.
@@ -594,6 +600,9 @@ Scott Nguyen has 17+ years in retail and e-commerce, including nine years at Sta
 - [Free store check]({SITE}/store-check.html): free automated report on an online store or an Amazon, Walmart or Best Buy listing, with fixes.
 - [Store & listing rebuild]({SITE}/store-check.html#rebuild): fixed-fee project to fix the issues the store check finds.
 
+## Marketplace guides
+Practical guides for brands selling on Amazon and Walmart in Canada and the US, written by Scott Nguyen.
+{guides}
 ## Key pages
 - [About Scott Nguyen]({SITE}/about.html)
 - [Selected work and results]({SITE}/selected-work.html)
