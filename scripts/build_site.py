@@ -68,6 +68,13 @@ def url(file): return SITE + ('/' if file=='index.html' else '/'+file)
 def slugify(s):
     return re.sub(r'[^a-z0-9]+','-',s.lower().replace("'","").replace('’','')).strip('-')[:70]
 def postdate(p): return datetime.datetime.strptime(p['date'],'%b %d, %Y').strftime('%Y-%m-%d')
+def human_date(iso):
+    d=datetime.date.fromisoformat(iso); return f"{d:%b} {d.day}, {d.year}"
+def modified_date(p):
+    """The real last-edit date: only an `updated` later than publication counts."""
+    u=p.get('updated'); return u if u and u>postdate(p) else postdate(p)
+def time_tag(iso,prop=''):
+    return f'<time datetime="{iso}"{prop}>{human_date(iso)}</time>'
 def service_for(p):
     if p.get('service'): return BY_KEY.get(p['service'], GENERAL)
     t=p['title'].lower()
@@ -128,7 +135,7 @@ def faq_schema(html,canonical):
     items=faq_items(html)
     if len(items)<2: return None
     return {'@type':'FAQPage','@id':canonical+'#faq','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in items]}
-def base(file,title,description,body,extra_schema=None,scripts='',robots=None):
+def base(file,title,description,body,extra_schema=None,scripts='',robots=None,head=''):
     canonical=url(file)
     org={'@type':['Organization','ProfessionalService'],'@id':SITE+'/#organization','name':'Simple Consulting','legalName':'17700679 Canada Inc.','url':SITE+'/','description':ORG_DESC,'knowsAbout':KNOWS_ABOUT,'address':{'@type':'PostalAddress','addressLocality':'Toronto','addressRegion':'ON','addressCountry':'CA'},'image':SITE+'/assets/scott-nguyen.webp','email':'scott@simpleconsulting.ca','founder':{'@id':SITE+'/about.html#scott'},'areaServed':[{'@type':'Country','name':'Canada'},{'@type':'Country','name':'United States'}],'location':{'@type':'Place','name':'Toronto, Ontario, Canada'},'logo':{'@type':'ImageObject','url':SITE+'/assets/simple-consulting-logo.svg','contentUrl':SITE+'/assets/simple-consulting-logo.svg','caption':'Simple Consulting.'},'sameAs':['https://www.linkedin.com/in/scott-nguyen-0b97723a0','https://www.instagram.com/simpleconsulting.ca/']}
     person=PERSON_SCHEMA
@@ -137,7 +144,7 @@ def base(file,title,description,body,extra_schema=None,scripts='',robots=None):
     graph=[org,person,{'@type':'WebSite','@id':SITE+'/#website','url':SITE+'/','name':'Simple Consulting','publisher':{'@id':SITE+'/#organization'}},page]+(extra_schema or [])+([fq] if fq else [])
     schema=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('</','<\\/')
     is_post=file.startswith('blog/')
-    text=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{E(title)}</title><meta name="description" content="{E(description)}"><link rel="canonical" href="{canonical}"><meta name="theme-color" content="#ffffff"><meta name="author" content="Scott Nguyen"><meta property="og:type" content="{'article' if is_post else 'website'}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(description)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="Simple Consulting"><meta property="og:locale" content="en_CA"><meta property="og:image" content="{SITE}/assets/scott-nguyen.webp"><meta property="og:image:alt" content="Scott Nguyen, founder of Simple Consulting"><meta property="og:image:width" content="720"><meta property="og:image:height" content="691"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(description)}"><meta name="twitter:image" content="{SITE}/assets/scott-nguyen.webp"><link rel="icon" type="image/svg+xml" href="/assessment/favicon.svg"><link rel="stylesheet" href="/assets/site.css"><script type="application/ld+json">{schema}</script>{'<meta name="robots" content="'+robots+'">' if robots else ''}<script src="/assets/site.js" defer></script>{scripts}{GOOGLE_TAG}</head><body>{nav(file)}<main id="main">{body}</main>{footer()}</body></html>'''
+    text=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{E(title)}</title><meta name="description" content="{E(description)}"><link rel="canonical" href="{canonical}"><meta name="theme-color" content="#ffffff"><meta name="author" content="Scott Nguyen"><meta property="og:type" content="{'article' if is_post else 'website'}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(description)}"><meta property="og:url" content="{canonical}">{head}<meta property="og:site_name" content="Simple Consulting"><meta property="og:locale" content="en_CA"><meta property="og:image" content="{SITE}/assets/scott-nguyen.webp"><meta property="og:image:alt" content="Scott Nguyen, founder of Simple Consulting"><meta property="og:image:width" content="720"><meta property="og:image:height" content="691"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(description)}"><meta name="twitter:image" content="{SITE}/assets/scott-nguyen.webp"><link rel="icon" type="image/svg+xml" href="/assessment/favicon.svg"><link rel="stylesheet" href="/assets/site.css"><script type="application/ld+json">{schema}</script>{'<meta name="robots" content="'+robots+'">' if robots else ''}<script src="/assets/site.js" defer></script>{scripts}{GOOGLE_TAG}</head><body>{nav(file)}<main id="main">{body}</main>{footer()}</body></html>'''
     text=redesign_overlay(file,text)
     text=growth_overlay(file,text)
     target=ROOT/file;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(text)
@@ -148,8 +155,9 @@ TOPICS = {
 }
 def post_card(p,filterable=False):
     attrs=f' data-tag="{E(p["tag"])}"' if filterable else ''
-    date='Updated '+p['updated'] if p.get('updated') else p['date']
-    return f'<a class="post-card"{attrs} href="/blog/{p["slug"]}.html"><span class="post-tag">{E(p["tag"])}</span><h2>{E(p["title"])}</h2><p>{E(p["blurb"])}</p><div class="post-meta">{E(date)} · {max(1,round(len(plain(p["body"]).split())/200))} min read<br>Read guide →</div></a>'
+    mod=modified_date(p)
+    date=('Updated '+time_tag(mod)) if mod>postdate(p) else time_tag(postdate(p))
+    return f'<a class="post-card"{attrs} href="/blog/{p["slug"]}.html"><span class="post-tag">{E(p["tag"])}</span><h2>{E(p["title"])}</h2><p>{E(p["blurb"])}</p><div class="post-meta">{date} · {max(1,round(len(plain(p["body"]).split())/200))} min read<br>Read guide →</div></a>'
 def guides_section():
     cards=''.join(f'<a class="topic-card" href="/insights/{key}.html"><span class="card-number">0{i+1} / GUIDES</span><h3>{E(t["label"])}</h3><p>{E(t["description"])}</p><span class="card-link">Explore the guides <span aria-hidden="true">→</span></span></a>' for i,(key,t) in enumerate(TOPICS.items()))
     return '<section class="section"><div class="container"><div class="section-heading"><p class="eyebrow">Practical reading</p><h2>Start with what needs attention.</h2><p>Focused reading paths for the channels and operating work you manage.</p></div><div class="grid">'+cards+'</div></div></section>'
@@ -669,11 +677,13 @@ def blog():
         inline_cta=(f'<aside class="article-inline-cta"><p class="eyebrow">Related support</p><h2>{E(cta_data[0])}</h2><p>{E(cta_data[1])}</p><a href="{cta_data[2]}">Explore this service →</a></aside>' if cta_data else '')
         related=sorted([x for x in POSTS if x['slug']!=p['slug'] and service_for(x)['key']==s['key']],key=lambda x: (bool(x.get('featured')),postdate(x)),reverse=True)[:3]
         reading=max(1,round(len(plain(p['body']).split())/200))
-        modified=' · Updated '+E(p['updated']) if p.get('updated') else ''
-        body=f'''<div class="container"><div class="article-shell"><p class="crumbs"><a href="/">Home</a> / <a href="/blog.html">Insights</a> / {topic_breadcrumb(p)}</p><article><span class="post-tag">{E(p['tag'])}</span><h1>{E(p['title'])}</h1><p class="byline">By <a href="/about.html">Scott Nguyen</a> · Published {E(p['date'])}{modified} · {reading} min read</p>{toc}{inline_cta}<div class="article-body">{body_html}</div><aside class="related-service"><p class="eyebrow">Help with this part of the business</p><h2>{E(s['label'])}</h2><p>{E(s['fit'])}</p><a href="/{s['slug']}.html">Explore {E(s['label'].lower())} →</a><div class="actions"><a class="btn" href="/booking.html?service={s['key']}#start">Discuss this with Scott</a><a href="/booking.html?service={s['key']}#booking">Book a free call</a></div></aside></article><div class="article-related"><h2>Related reading</h2><ul>{''.join(f'<li><a href="/blog/{x["slug"]}.html">{E(x["title"])}</a></li>' for x in related)}</ul><a href="/blog.html">Browse all insights →</a></div></div></div>'''
+        mod=modified_date(p)
+        modified=(' · Updated '+time_tag(mod,' itemprop="dateModified"')) if mod>postdate(p) else ''
+        body=f'''<div class="container"><div class="article-shell"><p class="crumbs"><a href="/">Home</a> / <a href="/blog.html">Insights</a> / {topic_breadcrumb(p)}</p><article><span class="post-tag">{E(p['tag'])}</span><h1>{E(p['title'])}</h1><p class="byline">By <a href="/about.html">Scott Nguyen</a> · Published {time_tag(postdate(p),' itemprop="datePublished"')}{modified} · {reading} min read</p>{toc}{inline_cta}<div class="article-body">{body_html}</div><aside class="related-service"><p class="eyebrow">Help with this part of the business</p><h2>{E(s['label'])}</h2><p>{E(s['fit'])}</p><a href="/{s['slug']}.html">Explore {E(s['label'].lower())} →</a><div class="actions"><a class="btn" href="/booking.html?service={s['key']}#start">Discuss this with Scott</a><a href="/booking.html?service={s['key']}#booking">Book a free call</a></div></aside></article><div class="article-related"><h2>Related reading</h2><ul>{''.join(f'<li><a href="/blog/{x["slug"]}.html">{E(x["title"])}</a></li>' for x in related)}</ul><a href="/blog.html">Browse all insights →</a></div></div></div>'''
         desc=p['blurb']
-        schema=[{'@type':'BlogPosting','@id':canonical+'#article','headline':p['title'],'description':desc,'datePublished':postdate(p),'dateModified':p.get('updated',postdate(p)),'author':{'@id':SITE+'/about.html#scott'},'publisher':{'@id':SITE+'/#organization'},'mainEntityOfPage':{'@id':canonical+'#page'},'inLanguage':'en-CA','articleSection':p['tag']},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':SITE+'/'},{'@type':'ListItem','position':2,'name':'Insights','item':SITE+'/blog.html'},{'@type':'ListItem','position':3,'name':p['title'],'item':canonical}]}]
-        base(file,p.get('seo_title',p['title']+' | Simple Consulting'),desc,body,schema)
+        schema=[{'@type':'BlogPosting','@id':canonical+'#article','headline':p['title'],'description':desc,'datePublished':postdate(p),'dateModified':modified_date(p),'author':{'@id':SITE+'/about.html#scott'},'publisher':{'@id':SITE+'/#organization'},'mainEntityOfPage':{'@id':canonical+'#page'},'inLanguage':'en-CA','articleSection':p['tag']},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':SITE+'/'},{'@type':'ListItem','position':2,'name':'Insights','item':SITE+'/blog.html'},{'@type':'ListItem','position':3,'name':p['title'],'item':canonical}]}]
+        og_dates=f'<meta property="article:published_time" content="{postdate(p)}"><meta property="article:modified_time" content="{modified_date(p)}"><meta property="article:author" content="{SITE}/about.html"><meta property="article:section" content="{E(p["tag"])}">'
+        base(file,p.get('seo_title',p['title']+' | Simple Consulting'),desc,body,schema,head=og_dates)
         legacy=ROOT/(p['slug']+'.html')
         if legacy.exists():
             legacy.write_text(f'<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{E(p["title"])}</title><link rel="canonical" href="{canonical}"><meta http-equiv="refresh" content="0;url={canonical}"></head><body><p>This article is available at <a href="{canonical}">{E(p["title"])}</a>.</p></body></html>')
