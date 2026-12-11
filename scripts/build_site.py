@@ -661,6 +661,8 @@ def blog():
           'how-to-build-a-returns-management-process-that-recovers-value':('E-commerce operations','Need help designing the returns, inventory and fulfilment handoffs?','/ecommerce-operations.html'),
           'walmart-wfs-reimbursements-canada':('Reimbursement & deduction review','Need someone to reconcile WFS inventory, returns and settlement records each month?','/reimbursement-recovery.html'),
           'walmart-wfs-fees-canada':('Walmart WFS consulting','Want your catalogue modelled against WFS fees before you commit inventory?','/walmart-wfs-consultant-canada.html'),
+          'sell-on-amazon-ca-walmart-ca-us-brand':('Amazon Seller Central consulting','Planning an Amazon.ca launch from the US? Get help with importer setup, listings and pricing.','/amazon-seller-central-consultant-canada.html'),
+          'sell-on-amazon-com-walmart-com-canadian-brand':('Amazon management','Taking your brand from Amazon.ca to Amazon.com? Get help with the US launch and the work around it.','/amazon-management.html'),
           'send-inventory-to-walmart-wfs-canada':('Walmart WFS consulting','Need help setting up WFS shipments or the handoff with your 3PL?','/walmart-wfs-consultant-canada.html')
         }
         cta_data=article_ctas.get(p['slug'])
