@@ -14,6 +14,12 @@ Static website for www.simpleconsulting.ca. Generated HTML is committed so the e
 
 Run `python3 scripts/build_site.py` after editing. Do not change an existing article's `slug` when revising its title. Update its `updated` date only for a substantive editorial change. Set the generator's `TODAY` date when core pages materially change. The generator preserves the original publication date and creates canonical `/blog/` pages, focused `/insights/` collections and redirects for the legacy root article URLs already present in this repository. Commit the generated HTML; the deploy check fails if a later build would still change files.
 
+## Reviewed overrides (December 2026)
+
+`site-overrides/` holds the final, reviewed versions of the homepage, service pages, About, booking, tools, the case-study directory and 11 case studies, all blog articles, the insights collections, `sitemap.xml`, `llms.txt`, blog cover images and case-study assets. `scripts/build_site.py` generates the site as before, then `apply_overrides()` copies these files over the generated output. The deploy workflow removes `site-overrides/` before uploading, so it is never published. `scripts/check_site.py` ignores the folder.
+
+To change one of these pages, edit its file in `site-overrides/` and rebuild. To return a page to the generator, delete its file from `site-overrides/`. 39 off-audience articles are intentionally `noindex,follow` and excluded from the sitemap and blog listings.
+
 ## Verification
 
 `python3 scripts/check_site.py` checks metadata, JSON-LD syntax, canonical pages, sitemap entries, DOM IDs, local assets, links and fragments. The Google verification file is intentionally excluded from page checks.

@@ -40,6 +40,9 @@ jobs:
       # The build regenerates HTML, indexes and sitemap from posts.json and content files.
       # Deploy the validated generated output; generated files need not be committed separately.
 
+      - name: Remove override sources from the published artifact
+        run: rm -rf site-overrides
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

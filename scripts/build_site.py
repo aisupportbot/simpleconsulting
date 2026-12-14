@@ -995,6 +995,20 @@ STORE_BAND=('<section class="sc-band" id="store-check" aria-labelledby="sc-band-
   '<form class="sc-band-form" action="/store-check.html" method="get"><label class="sr-only" for="sc-band-url">Your store or product page</label><div class="sc-band-input"><input id="sc-band-url" name="url" type="url" inputmode="url" placeholder="https://yourstore.com" required><button class="btn light" type="submit" data-event="store_check_start">Check my store <span aria-hidden="true">→</span></button></div><p class="sc-band-note">No logins or access needed. Selling on Amazon, Walmart or Best Buy? <a href="/store-check.html?mode=listing">Check a listing →</a></p></form></div></section>')
 STORE_SERVICE=('<details class="service"><summary><span class="service-name"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16l3-3 3 3 6-6M15 10h3v3"/></svg></span>Store &amp; listing rebuild</span><span class="plus" aria-hidden="true">+</span></summary><div class="service-content"><p>Fix what’s costing you sales across your store and marketplace listings: pages, product copy, trust and search basics. Start with the free store check.</p><a class="link" href="/store-check.html">Run a free store check <span aria-hidden="true">→</span></a></div></details>')
 
+def apply_overrides():
+    """Copy reviewed, final pages from site-overrides/ over the generated output.
+    These pages (homepage, service pages, case studies, blog, sitemap, llms.txt) were finalized by hand on 2026-12-13.
+    To change one of them, edit the file in site-overrides/ (or delete it there to fall back to the generator)."""
+    import shutil
+    src=ROOT/'site-overrides'
+    if not src.is_dir():return 0
+    n=0
+    for f in src.rglob('*'):
+        if f.is_file():
+            target=ROOT/f.relative_to(src);target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(f,target);n+=1
+    return n
+
 if __name__=='__main__':
     home();service_pages();locale_redirects();commercial_pages();specialty_service_pages();wfs_consultant_page();retail_service_pages();selected_work();assessment_landing();calculator_page();growth_tools();tools_page();services_hub();about();booking();diagnostic_page();diagnostic_confirmed();store_check_page();privacy();blog();topic_pages();sitemap();not_found()
+    print('Applied',apply_overrides(),'reviewed files from site-overrides/')
     print('Generated',len(CORE),'core pages and',len(POSTS),'articles; existing legacy URLs redirect to their canonical articles.')

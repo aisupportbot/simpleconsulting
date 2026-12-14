@@ -85,7 +85,7 @@ const tick=()=>new Promise(r=>setImmediate(r));
   landing.window.close();
  }
  const b=page('blog.html'),bd=b.window.document;
- assert.equal(bd.getElementById('filter-status').textContent,'1–12 of '+JSON.parse(fs.readFileSync(path.join(root,'posts.json'),'utf8')).length+' articles');
+ assert.equal(bd.getElementById('filter-status').textContent,'1–12 of '+bd.querySelectorAll('#post-grid .post-card').length+' articles');
  bd.querySelector('[data-filter="Google Ads"]').click();assert.ok([...bd.querySelectorAll('#post-grid .post-card')].filter(x=>!x.hidden).every(x=>x.dataset.tag==='Google Ads'));
  bd.querySelector('[data-filter="all"]').click();const search=bd.getElementById('article-search');search.value='negative keywords';search.dispatchEvent(new b.window.Event('input'));assert.equal(bd.getElementById('filter-status').textContent,'1 article');
  search.value='no-match-qa';search.dispatchEvent(new b.window.Event('input'));assert.equal(bd.getElementById('no-articles').hidden,false);
