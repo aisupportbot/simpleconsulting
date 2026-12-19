@@ -1,0 +1,151 @@
+:root{--accent:#2857dc}
+.hero{padding-top:40px}
+.hero .hero-copy #hero-title{font-size:clamp(42px,5vw,70px);line-height:1.035;max-width:940px}
+.hero .hero-copy .sc-slogan{margin-top:14px;font-size:clamp(18px,1.8vw,25px)}
+.hero .hero-copy .hero-description{max-width:650px;margin-top:14px;font-size:clamp(16px,1.31vw,18px);text-wrap:balance}
+.byline{display:inline-flex;align-items:center;text-decoration:none;text-align:left;gap:11px;margin-bottom:20px;font-size:14px;line-height:1.38;letter-spacing:-.015em}
+.byline img{border-radius:50%;width:41px;height:41px;object-fit:cover}
+.byline small{display:block;color:#666b74;font-size:12px}
+.hero .hero-actions{margin-top:22px}
+.hero .hero-layout{display:block;min-height:0}
+.featureRow{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;max-width:1080px;margin:24px auto 18px}
+.featureRow .hero-visual{margin:0;width:100%;min-width:0}
+.featureRow .motion-stage{margin:auto;aspect-ratio:1.78}
+.featureStory{display:block;overflow:hidden;background:#fff;box-shadow:0 10px 36px #1524410c;border:1px solid #e2e4ea;border-radius:20px;text-decoration:none;transition:box-shadow .25s}
+.featureStory:hover{box-shadow:0 16px 36px #1524411c}
+
+.featureText{padding:26px 30px}
+.featureText .label{font-size:10px;letter-spacing:.1em;color:var(--accent);margin:0}
+.featureText h2{font-size:clamp(23px,1.98vw,30px);letter-spacing:-.05em;line-height:1.12;margin:9px 0}
+.featureText p,.shortPrice p,.finder p:not(.label),.plan p,.credit p{color:#565b65;font-size:15px;line-height:1.55;margin:10px 0 17px}
+.featureText .link,.shortPrice .link,.plan .link,.finder .link{font-size:14px;font-weight:600;min-height:0}
+.channels{padding:24px 0}
+.section{padding-block:68px}
+.finder,.shortPrice>.wrap{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:8%}
+.finder h2,.shortPrice h2{font-size:clamp(32px,3vw,43px);line-height:1.1;letter-spacing:-.05em;text-wrap:balance;margin:14px 0 16px}
+.finder .needs{min-width:0}
+.need{border-bottom:1px solid var(--line)}
+.need:first-child{border-top:1px solid var(--line)}
+.need summary{display:flex;align-items:center;justify-content:space-between;list-style:none;gap:12px;padding:16px 0;font-size:18px;line-height:1.32;font-weight:600;letter-spacing:-.025em;cursor:pointer}
+.need summary::-webkit-details-marker{display:none}
+.need summary span{font-size:23px;color:var(--muted);font-weight:400}
+.need[open] summary span{transform:rotate(45deg)}
+.need summary:hover,.need[open] summary,.plan .link:hover{color:var(--accent)}
+.finder .need p{margin-top:0}
+
+.shortPrice{background:#f6f7f9;border-block:1px solid #e9ebef;padding:56px 0}
+.shortPrice>.wrap{align-items:center;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.shortPrice .label{margin:0;font-size:11px;color:#414b5c}
+.shortPrice h3{font-size:30px;letter-spacing:-.045em}
+.shortPrice h3 small{font-size:13px;font-weight:400;letter-spacing:0;color:#545966}
+.shortPrice .link{margin:6px 20px 4px 0}
+.shortPrice .wrap>div+div{border-left:1px solid #d8dce5;padding-left:38px}
+
+.priceTop{text-align:center;padding:60px 0 42px}
+.priceTop h1{font-size:clamp(42px,4.75vw,68px);letter-spacing:-.055em;margin:15px auto;line-height:1.06}
+.priceTop p:last-child{font-size:18px;color:#575c65;max-width:630px;margin:auto}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.plan{padding:30px 36px 32px;border-radius:20px;border:1px solid var(--line);display:flex;flex-direction:column}
+.plan:nth-child(2){background:#f4f7ff;border-color:#d0ddff}
+.plan h2{font-size:18px;letter-spacing:-.035em;margin-bottom:18px}
+.amount{font-weight:600;font-size:clamp(29px,2.8vw,40px);line-height:1.2;letter-spacing:-.055em}
+.plan small{font-size:13px;color:#565b65;margin:4px 0 5px}
+.plan .link{margin-top:auto;width:fit-content}
+.credit{padding:26px 0 35px;display:flex;align-items:baseline;gap:28px;border-bottom:1px solid var(--line)}
+.credit strong{flex:none}
+.credit p{margin:0}
+@media(max-width:1050px){.featureRow{gap:3%;grid-template-columns:1.09fr 1fr}
+.featureText{padding:18px}
+.featureRow .motion-stage{aspect-ratio:1.34}
+.featureRow .output{width:158px;padding:12px}
+.featureText p{font-size:14px}
+}
+@media(max-width:840px){.featureRow,.finder,.shortPrice>.wrap{grid-template-columns:minmax(0,1fr);gap:26px}
+.featureRow{max-width:515px;margin-top:32px;gap:6px}
+.featureRow .hero-visual{max-width:430px;margin:auto}
+.shortPrice .wrap>div+div{border:0;border-top:1px solid var(--line);padding:20px 0 0}
+.shortPrice p{margin-bottom:0}
+.shortPrice .link{margin-top:17px}
+.credit{display:block}
+.credit p{margin-top:9px}
+.plan{padding:24px}
+}
+@media(max-width:720px){.hero{padding-top:27px}
+.hero .hero-copy #hero-title{font-size:clamp(27px,8.75vw,46px);letter-spacing:-.05em;line-height:1.065}
+.hero .hero-copy .sc-slogan{font-size:19px}
+.hero .hero-copy .hero-description{font-size:15px;margin-top:10px}
+.byline{margin-bottom:17px}
+.byline small{font-size:11px}
+.byline img{height:37px;width:37px}
+.hero .hero-actions{gap:12px;margin-top:20px}
+.hero .hero-actions .link{flex-basis:auto;font-size:13px}
+.hero .hero-actions .btn{font-size:13px;padding:13px 16px;gap:9px}
+.featureText h2{font-size:22px}
+.featureText{padding:18px 14px}
+.featureText .label{font-size:9px}
+.featureText p{font-size:13px;margin:8px 0 12px}
+.featureText .link{font-size:13px}
+.featureRow .motion-stage{aspect-ratio:1.16}
+.featureRow .output{width:138px;padding:10px}
+.section,.shortPrice{padding-block:43px}
+.need summary{font-size:16px}
+.plans{grid-template-columns:minmax(0,1fr)}
+.priceTop{padding:34px 0 28px}
+.priceTop p:last-child{font-size:16px}
+.plan h2{margin-bottom:10px}
+.plan p{font-size:15px}
+}
+@media(max-width:380px){.hero .hero-actions .btn{padding:12px;font-size:12px}
+.hero .hero-actions .link{font-size:12px}
+.featureRow .output{width:119px}
+.featureText h2{font-size:20px}
+.featureText{padding:14px 12px}
+}
+.featureRow{margin-bottom:38px}
+.featureText h2{text-wrap:balance}
+@media(max-width:840px){.featureRow{margin-bottom:22px}
+}
+.salesHighlights{margin:38px auto 0;max-width:1000px;text-align:center}
+.hero .salesHighlights .label{color:#62666e;font-size:11px;display:flex;align-items:center;gap:21px;margin:0 0 18px;letter-spacing:.095em;line-height:1.4}
+.salesHighlights .label:before,.salesHighlights .label:after{content:'';height:1px;background:#e3e6ea;flex:1}
+.salesFigures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 auto}
+.salesFigures a{min-width:0;text-decoration:none;color:#111214;padding:3px 4px}
+.salesFigures a+a{border-left:1px solid #e3e6ea}
+.salesFigures strong,.recovered strong{font-weight:600;font-size:clamp(25px,2.28vw,35px);line-height:1.18;letter-spacing:-.047em;display:block}
+.salesFigures a:hover strong,.recovered:hover b{color:#2454cf}
+.salesFigures span{font-size:14px;line-height:1.4;color:#575d67;margin-top:6px;display:block;letter-spacing:-.01em}
+.featureRow{margin-top:14px}
+.recovered{display:flex;gap:24px;align-items:center;padding:24px 26px;border-radius:18px;border:1px solid #e3e6ea;text-decoration:none;color:#111214;margin:16px 0 20px}
+.recovered span{font-size:16px;color:#484e58}
+.recovered b{font-size:14px;margin-left:auto;white-space:nowrap}
+#established-sales,#new-brand-sales{scroll-margin-top:15px}
+@media(max-width:840px){
+ .salesFigures{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+ .salesFigures a:nth-child(odd){border:none}
+ .salesHighlights{max-width:520px;margin-top:30px}
+ .salesFigures span{font-size:13px}
+ .featureRow{margin-top:27px}
+ .recovered{flex-direction:column;align-items:flex-start;gap:8px;padding:19px}
+ .recovered b{margin:0}
+}
+@media(max-width:520px){
+ .hero .salesHighlights .label{margin-bottom:14px;font-size:10px;gap:10px}
+ .salesFigures strong{font-size:clamp(19px,5.5vw,25px)}
+ .salesFigures span{font-size:clamp(11px,3.14vw,13px);margin-top:4px}
+ .salesFigures{row-gap:12px}
+ .featureRow{margin-top:22px}
+ .salesHighlights{margin-top:26px}
+}
+
+.nav [aria-current="page"]{font-weight:600;color:var(--black)}
+.salesFigures a:focus-visible,.salesFigures a:hover{color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes sales-arrive{from{transform:translateY(6px);opacity:.4}
+to{transform:translateY(0);opacity:1}
+}
+  .salesFigures a,.featureStory{animation:sales-arrive .5s ease-out both}
+  .salesFigures a:nth-child(2){animation-delay:.08s}
+  .salesFigures a:nth-child(3){animation-delay:.16s}
+  .salesFigures a:nth-child(4){animation-delay:.24s}
+  .featureStory{animation-delay:.32s}
+}
