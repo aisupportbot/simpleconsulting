@@ -995,6 +995,41 @@ STORE_BAND=('<section class="sc-band" id="store-check" aria-labelledby="sc-band-
   '<form class="sc-band-form" action="/store-check.html" method="get"><label class="sr-only" for="sc-band-url">Your store or product page</label><div class="sc-band-input"><input id="sc-band-url" name="url" type="url" inputmode="url" placeholder="https://yourstore.com" required><button class="btn light" type="submit" data-event="store_check_start">Check my store <span aria-hidden="true">→</span></button></div><p class="sc-band-note">No logins or access needed. Selling on Amazon, Walmart or Best Buy? <a href="/store-check.html?mode=listing">Check a listing →</a></p></form></div></section>')
 STORE_SERVICE=('<details class="service"><summary><span class="service-name"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16l3-3 3 3 6-6M15 10h3v3"/></svg></span>Store &amp; listing rebuild</span><span class="plus" aria-hidden="true">+</span></summary><div class="service-content"><p>Fix what’s costing you sales across your store and marketplace listings: pages, product copy, trust and search basics. Start with the free store check.</p><a class="link" href="/store-check.html">Run a free store check <span aria-hidden="true">→</span></a></div></details>')
 
+def apply_brand_shell():
+    """Give every page the same header, footer and design system (December 2026 redesign).
+    Shell markup lives in content/brand-shell/. Idempotent: safe to run on already-branded pages."""
+    import re as _re
+    head_tags=('<link rel="preload" href="/assets/brand/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin>'
+               '<link rel="stylesheet" href="/assets/brand/brand.css"><script src="/assets/brand/nav.js" defer></script>')
+    header=(ROOT/'content/brand-shell/header.inc').read_text(encoding='utf-8').strip()
+    footer=(ROOT/'content/brand-shell/footer.inc').read_text(encoding='utf-8').strip()
+    services_menu=header[header.find('sc-drop-services'):header.find('sc-drop-resources')]
+    def section(rel):
+        if rel=='pricing.html':return 'pricing'
+        if rel in('selected-work.html',) or rel.startswith('case-studies/'):return 'results'
+        if rel=='about.html':return 'about'
+        if rel in('tools.html','blog.html','store-check.html','marketplace-launch-margin-calculator.html','amazon-fba-vs-walmart-wfs-calculator.html','marketplace-assessment.html','marketplace-reimbursement-checklist.html','amazon-canada-launch-readiness.html') or rel.startswith(('blog/','insights/')):return 'resources'
+        if rel=='services.html' or ('href="/'+rel+'"') in services_menu:return 'services'
+        return None
+    n=0
+    for f in ROOT.rglob('*.html'):
+        rel=f.relative_to(ROOT).as_posix()
+        if {'.git','node_modules','test-results','site-overrides','assessment','workers'}.intersection(f.parts):continue
+        s=f.read_text(encoding='utf-8')
+        if s.startswith('google-site-verification') or 'http-equiv="refresh"' in s.lower():continue
+        if '<header' not in s or '<footer' not in s:continue
+        hd=header
+        sec=section(rel)
+        if sec in('services','resources'):hd=hd.replace(f'<summary data-nav="{sec}">',f'<summary data-nav="{sec}" class="is-current">',1)
+        elif sec:hd=hd.replace(f'data-nav="{sec}"',f'data-nav="{sec}" aria-current="page"',1)
+        s=_re.sub(r'<header class="(?:site-header|sc-header)"[^>]*>.*?</header>',lambda m:hd,s,count=1,flags=_re.S)
+        i=s.rfind('<footer');j=s.find('</footer>',i)
+        if i!=-1 and j!=-1:s=s[:i]+footer+s[j+len('</footer>'):]
+        if '/assets/brand/brand.css' not in s:s=s.replace('</head>',head_tags+'</head>',1)
+        if '<a class="skip"' not in s:s=s.replace('<body>','<body><a class="skip" href="#main">Skip to content</a>',1)
+        f.write_text(s,encoding='utf-8');n+=1
+    return n
+
 def apply_overrides():
     """Copy reviewed, final pages from site-overrides/ over the generated output.
     These pages (homepage, service pages, case studies, blog, sitemap, llms.txt) were finalized by hand on 2026-12-13.
@@ -1011,4 +1046,5 @@ def apply_overrides():
 if __name__=='__main__':
     home();service_pages();locale_redirects();commercial_pages();specialty_service_pages();wfs_consultant_page();retail_service_pages();selected_work();assessment_landing();calculator_page();growth_tools();tools_page();services_hub();about();booking();diagnostic_page();diagnostic_confirmed();store_check_page();privacy();blog();topic_pages();sitemap();not_found()
     print('Applied',apply_overrides(),'reviewed files from site-overrides/')
+    print('Applied the shared header and footer to',apply_brand_shell(),'pages')
     print('Generated',len(CORE),'core pages and',len(POSTS),'articles; existing legacy URLs redirect to their canonical articles.')

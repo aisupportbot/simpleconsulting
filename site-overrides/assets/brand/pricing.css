@@ -1,0 +1,49 @@
+/* Pricing page. Reuses home.css sections; adds the four-option comparison. */
+.pp-hero{padding:clamp(40px,6vw,80px) 0 clamp(40px,5vw,64px);background:var(--sc-paper)}
+.pp-crumbs{font-size:13px;color:var(--sc-muted);margin-bottom:var(--sc-s6)}
+.pp-crumbs a{color:var(--sc-muted)}
+.pp-hero h1{font-size:clamp(2.6rem,5.6vw,5rem);line-height:1;letter-spacing:-.048em;font-weight:560;margin:0 0 var(--sc-s5);max-width:14ch}
+.pp-lede{font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--sc-muted);max-width:58ch;margin:0}
+.pp-options{background:var(--sc-paper);padding-bottom:clamp(72px,9vw,120px)}
+.pp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--sc-ink)}
+.pp-opt{display:flex;flex-direction:column;padding:var(--sc-s6) var(--sc-s5) var(--sc-s6) 0}
+.pp-opt+.pp-opt{padding-left:var(--sc-s5);border-left:1px solid var(--sc-line)}
+.pp-feat{background:var(--sc-white);border:1px solid var(--sc-line)!important;border-top:2px solid var(--sc-cobalt)!important;margin-top:-1px;border-radius:0 0 var(--sc-r-lg) var(--sc-r-lg);padding-right:var(--sc-s5)!important;box-shadow:0 30px 60px -44px rgba(12,21,40,.3)}
+.pp-num{font:500 13px/1 var(--sc-mono);color:var(--sc-cobalt);margin:0 0 var(--sc-s5)}
+.pp-name{font-size:clamp(20px,1.7vw,24px)!important;line-height:1.2!important;letter-spacing:-.025em!important;font-weight:560;margin:0 0 var(--sc-s5)!important;min-height:2.4em}
+.pp-price{margin:0 0 var(--sc-s2);display:flex;flex-direction:column;gap:2px}
+.pp-price .tnum{font-size:clamp(26px,2.4vw,34px);font-weight:600;letter-spacing:-.04em;line-height:1.05}
+.pp-price small{font-size:13px;color:var(--sc-muted)}
+.pp-credit{font-size:13px;line-height:1.45;color:var(--sc-cobalt-deep);margin:var(--sc-s2) 0 0}
+.pp-dl{margin:var(--sc-s5) 0 var(--sc-s6);padding-top:var(--sc-s4);border-top:1px solid var(--sc-line);display:grid;gap:var(--sc-s4)}
+.pp-dl dt{font:500 10.5px/1.3 var(--sc-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--sc-muted);margin-bottom:4px}
+.pp-dl dd{margin:0;font-size:14.5px;line-height:1.5;color:var(--sc-ink-2)}
+.pp-dl ul{list-style:none;display:grid;gap:4px}
+.pp-dl li{position:relative;padding-left:14px}
+.pp-dl li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:1.5px;background:var(--sc-cobalt)}
+.pp-opt .sc-btn{margin-top:auto;justify-content:center;white-space:normal;text-align:center}
+.pp-two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(40px,6vw,96px);align-items:start}
+.pp-two h2{margin:0!important}
+.pp-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--sc-s6) var(--sc-s7)}
+.pp-cols h3{font-size:18px;letter-spacing:-.015em;font-weight:600;margin-bottom:var(--sc-s3)}
+.pp-cols p{font-size:15.5px;line-height:1.55;color:var(--sc-muted);margin-bottom:var(--sc-s3)}
+.pp-example{grid-column:1/-1;background:var(--sc-paper);border-radius:var(--sc-r-lg);padding:var(--sc-s6)}
+.pp-table{width:100%;max-width:560px;border-collapse:collapse;font-size:15px}
+.pp-table th{text-align:left;font-weight:400;color:var(--sc-ink-2);padding:10px 0;border-bottom:1px solid var(--sc-line)}
+.pp-table td{text-align:right;padding:10px 0;border-bottom:1px solid var(--sc-line);font-weight:560}
+.pp-total th,.pp-total td{border-bottom:0;border-top:1px solid var(--sc-ink);font-weight:600;color:var(--sc-ink)}
+.pp-small{font-size:13px!important;margin:var(--sc-s3) 0 0!important}
+@media (max-width:1080px){
+  .pp-grid{grid-template-columns:1fr 1fr}
+  .pp-opt:nth-child(3){padding-left:0;border-left:0}
+  .pp-opt:nth-child(n+3){border-top:1px solid var(--sc-line)}
+  .pp-feat{margin-top:0}
+}
+@media (max-width:720px){
+  .pp-grid{grid-template-columns:1fr;border-top:0}
+  .pp-opt,.pp-opt+.pp-opt{padding:var(--sc-s6) 0;border-left:0;border-top:1px solid var(--sc-ink)}
+  .pp-feat{padding:var(--sc-s5)!important;border-radius:var(--sc-r-lg)}
+  .pp-name{min-height:0}
+  .pp-two,.pp-cols{grid-template-columns:1fr}
+  .pp-example{padding:var(--sc-s5)}
+}
