@@ -1,6 +1,6 @@
 /* Homepage hero with cinematic video (December 2026).
    Desktop: 45% copy / 55% video. Mobile: headline and CTA first, video underneath at its native 816:464 proportion. */
-.hero-film{position:relative;margin:0;aspect-ratio:816/464;border-radius:16px;overflow:hidden;background:#e6e4df url(/assets/sc-work/simple-poster.webp) center/cover no-repeat;isolation:isolate}
+.hero-film{position:relative;margin:0;aspect-ratio:816/464;border-radius:16px;overflow:hidden;background:#e6e4df url(/assets/sc-work/simple-commerce.webp) center/cover no-repeat;isolation:isolate}
 .hero-film-video{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .9s cubic-bezier(.2,.7,.2,1)}
 .hero-film[data-state="loading"] .hero-film-video{opacity:0}
 .hero-film-toggle{position:absolute;right:14px;bottom:14px;z-index:1;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(17,18,20,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.7;transition:opacity .2s,background-color .2s}
@@ -29,3 +29,27 @@
   .hero-film-toggle{right:10px;bottom:10px;width:32px;height:32px}
 }
 @media (prefers-reduced-motion:reduce){.hero-film-video{transition:none}}
+
+/* Warm palette drawn from the hero video: ivory, sand and charcoal */
+.hero{--ivory:#F6F2EB;--sand:#E4DACC;--sand-deep:#7A5F47;--charcoal:#2A2420;--taupe:#685E54;background:var(--ivory);border-bottom:1px solid var(--sand)}
+.hero .hero-copy #hero-title,.hero .hero-copy .sc-slogan{color:var(--charcoal)}
+.hero .hero-copy .hero-description,.hero .byline small,.hero .salesHighlights .label,.hero .salesFigures span,.hero .channels p{color:var(--taupe)}
+.hero .byline b{color:var(--charcoal)}
+.hero .byline img{width:52px;height:52px;border:2px solid #fff;box-shadow:0 0 0 1px var(--sand)}
+.hero .btn{background:var(--charcoal);border-color:var(--charcoal);color:#fff}
+.hero .btn:hover{background:#3d3530;border-color:#3d3530}
+.hero .hero-actions .link{color:var(--charcoal)}
+.hero .hero-actions .link:hover{color:var(--sand-deep)}
+.hero .salesHighlights .label:before,.hero .salesHighlights .label:after{background:var(--sand)}
+.hero .salesFigures a+a{border-left-color:var(--sand)}
+.hero .salesFigures strong{color:var(--charcoal)}
+.hero .salesFigures a:hover strong{color:var(--sand-deep)}
+.hero .channels{border-top-color:var(--sand)}
+.hero .channels .marquee,.hero .channels .track,.hero .channels .set{background:var(--ivory)}
+.hero .channels .logo-item img{mix-blend-mode:multiply}
+.hero-split .hero-film{background-color:#e9e2d7}
+@media (min-width:960px){.hero-split .hero-film{box-shadow:0 30px 60px -36px rgba(69,48,37,.34)}}
+.hero-film-toggle{background:rgba(42,36,32,.36);border-color:rgba(255,250,243,.55)}
+.hero-film-toggle:hover,.hero-film-toggle:focus-visible{background:rgba(42,36,32,.62)}
+.hero-film-toggle:focus-visible{box-shadow:0 0 0 4px var(--sand-deep,#7A5F47)}
+@media (max-width:720px){.hero .byline img{width:46px;height:46px}}
