@@ -170,7 +170,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ns = 'http://www.w3.org/2000/svg';
   document.querySelectorAll('.page-hero, .hero').forEach(hero => {
-    if (hero.querySelector('.hero-flow, .motion-stage')) return;
+    if (hero.querySelector('.hero-flow, .motion-stage, [data-hero-film]')) return;
     const svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('class', 'hero-flow'); svg.setAttribute('viewBox', '0 0 1440 90');
     svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
