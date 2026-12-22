@@ -9,19 +9,16 @@
 
 .hero-cinema .hero-film{position:absolute;inset:0;z-index:0;aspect-ratio:auto;border-radius:0;box-shadow:none;background-color:#0c0e11}
 .hero-cinema .hero-film-video{transform:translate3d(0,var(--cine-y,0px),0) scale(1.08);transform-origin:60% 50%}
-.cinema-shade{position:absolute;inset:0;z-index:0;pointer-events:none;background:
-  linear-gradient(90deg,rgba(9,11,14,.88) 0%,rgba(9,11,14,.72) 30%,rgba(9,11,14,.28) 58%,rgba(9,11,14,0) 78%),
-  linear-gradient(0deg,rgba(9,11,14,.6) 0%,rgba(9,11,14,0) 32%),
-  linear-gradient(180deg,rgba(9,11,14,.4) 0%,rgba(9,11,14,0) 20%)}
-.cinema-shade::after{content:"";position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cinema-shade{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,11,14,.64) 0%,rgba(9,11,14,.48) 30%,rgba(9,11,14,.3) 50%,rgba(9,11,14,0) 68%)}
 .hero-cinema .hero-film-toggle{z-index:2}
 
 /* Type on the film */
-.hero-cinema .hero-copy #hero-title{color:#fff;font-size:clamp(40px,4.4vw,68px);max-width:none;margin:0;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.25)}
-.hero-cinema .hero-copy .sc-slogan{color:rgba(255,255,255,.92);margin-left:0;margin-right:0}
-.hero-cinema .hero-copy .hero-description{color:rgba(255,255,255,.78);margin-left:0;margin-right:0;max-width:48ch}
+.hero-cinema .hero-copy #hero-title{color:#fff;font-size:clamp(40px,4.4vw,68px);max-width:none;margin:0;text-wrap:balance;text-shadow:0 2px 28px rgba(0,0,0,.4)}
+.hero-cinema .hero-copy .sc-slogan{color:#fff;text-shadow:0 1px 16px rgba(0,0,0,.5);margin-left:0;margin-right:0}
+.hero-cinema .hero-copy .hero-description{color:rgba(255,255,255,.9);text-shadow:0 1px 14px rgba(0,0,0,.55);margin-left:0;margin-right:0;max-width:48ch}
 .hero-cinema .byline{color:#fff}
-.hero-cinema .byline small{color:rgba(255,255,255,.7)}
+.hero-cinema .byline{text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.hero-cinema .byline small{color:rgba(255,255,255,.85)}
 .hero-cinema .byline img{box-shadow:0 0 0 2px rgba(255,255,255,.85)}
 .hero-cinema .hero-actions{justify-content:flex-start}
 .hero-cinema .hero-actions .btn{background:#fff;color:#0c0e11;border-color:#fff}
