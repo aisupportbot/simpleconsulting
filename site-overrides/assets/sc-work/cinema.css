@@ -51,7 +51,7 @@
 @media (max-width:759px){
   .cinema-inner{min-height:0;padding:40px 0 30px}
   .cinema-inner .hero-copy{max-width:none}
-  .hero-cinema .hero-film{position:relative;inset:auto;aspect-ratio:816/464}
+  .hero-cinema .hero-film{position:relative;inset:auto;aspect-ratio:16/9}
   .hero-cinema .hero-film-video,.hero-cinema .hero-film[data-state="loading"] .hero-film-video{transform:none}
   .cinema-shade{background:linear-gradient(180deg,#0c0e11 0%,rgba(12,14,17,0) 30%)}
   .hero-cinema .hero-copy #hero-title{font-size:clamp(30px,9vw,46px)}
