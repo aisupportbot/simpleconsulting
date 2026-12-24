@@ -1,4 +1,4 @@
-.site-motion{--sm-ink:#182034;--sm-faint:#586278;--sm-border:#dce4f1;--sm-back:#f4f6fb;--sm-row:#fff;--sm-active:#e4edff;--sm-highlight:#a8bdf1;--sm-accent:#3258c4;margin:22px 0 26px!important;padding:clamp(15px,2.25vw,26px);border-radius:15px;border:1px solid var(--sm-border);background:var(--sm-back);color:var(--sm-ink);min-width:0;width:auto;max-width:100%;line-height:1.44;font-family:inherit;font-size:15px;position:relative;overflow:hidden}
+.site-motion{--sm-ink:#182034;--sm-faint:#586278;--sm-border:#dce4f1;--sm-back:#f4f6fb;--sm-row:#fff;--sm-active:#e4edff;--sm-highlight:#a8bdf1;--sm-accent:#2857dc;margin:22px 0 26px!important;padding:clamp(15px,2.25vw,26px);border-radius:15px;border:1px solid var(--sm-border);background:var(--sm-back);color:var(--sm-ink);min-width:0;width:auto;max-width:100%;line-height:1.44;font-family:inherit;font-size:15px;position:relative;overflow:hidden}
 .site-motion.sm-dark{--sm-ink:#f9faff;--sm-faint:#ccd4e8;--sm-border:#454f69;--sm-back:#1a1f2c;--sm-row:#282f40;--sm-active:#364978;--sm-highlight:#7997f1;--sm-accent:#9cb5ff}
 .site-motion .sm-kicker{color:var(--sm-faint);font-size:10px;font-weight:700;letter-spacing:.095em;text-transform:uppercase;margin:0 0 5px}
 .site-motion .sm-title{font-size:clamp(18px,2.1vw,23px);letter-spacing:-.035em;line-height:1.15;font-weight:650;margin:0 0 13px}
@@ -18,8 +18,8 @@
 .site-motion .sm-cost-row{margin:0 0 10px}.site-motion .sm-cost-row>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:4px}
 .site-motion .sm-track{height:12px;border-radius:20px;display:flex;overflow:hidden;background:#e1e7f5}
 .site-motion .sm-track span{height:100%;transition:width .55s ease}
-.site-motion .sm-product{background:#555f74}.site-motion .sm-fees{background:#7e9cee}.site-motion .sm-ads{background:#adc2f9}.site-motion .sm-contribution{background:#2549a7}
-.site-motion .sm-legend{display:flex;flex-wrap:wrap;gap:4px 10px;color:var(--sm-faint);font-size:10px}.site-motion .sm-legend span::before{content:"";display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:2px;background:#555f74}.site-motion .sm-legend span:nth-child(2)::before{background:#7e9cee}.site-motion .sm-legend span:nth-child(3)::before{background:#adc2f9}.site-motion .sm-legend span:nth-child(4)::before{background:#2549a7}
+.site-motion .sm-product{background:#555f74}.site-motion .sm-fees{background:#7e9cee}.site-motion .sm-ads{background:#adc2f9}.site-motion .sm-contribution{background:#2857dc}
+.site-motion .sm-legend{display:flex;flex-wrap:wrap;gap:4px 10px;color:var(--sm-faint);font-size:10px}.site-motion .sm-legend span::before{content:"";display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:2px;background:#555f74}.site-motion .sm-legend span:nth-child(2)::before{background:#7e9cee}.site-motion .sm-legend span:nth-child(3)::before{background:#adc2f9}.site-motion .sm-legend span:nth-child(4)::before{background:#2857dc}
 .site-motion .sm-pair,.site-motion .sm-sku-labels,.site-motion .sm-number-path{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 0}
 .site-motion .sm-pair>div,.site-motion .sm-product-page,.site-motion .sm-number-path>div{border:1px solid var(--sm-border);border-radius:8px;background:var(--sm-row);padding:8px}
 .site-motion .sm-pair>div.sm-highlight,.site-motion .sm-product-page.sm-highlight,.site-motion .sm-number-path>div.sm-highlight{background:var(--sm-active);border-color:var(--sm-highlight)}
@@ -32,7 +32,7 @@
 .site-motion .sm-sku-labels>div:last-child{text-align:right}
 .site-motion .sm-sku-track{height:13px;border-radius:20px;position:relative;overflow:hidden;background:#dce4f4;margin:8px 0 11px}
 .site-motion .sm-sku-track span{position:absolute;inset:0;border-radius:20px;transform-origin:left}
-.site-motion .sm-sku-fill{background:#3258c4}
+.site-motion .sm-sku-fill{background:#2857dc}
 .site-motion .sm-sku-start{background:#1d357e;width:18.3333%}
 .site-motion[data-sm-active="true"] .sm-sku-fill{animation:site-sku-range 7.4s ease-in-out infinite}
 @keyframes site-sku-range{0%,13%,100%{transform:scaleX(.183333)}44%,88%{transform:scaleX(1)}}

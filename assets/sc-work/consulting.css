@@ -112,7 +112,7 @@
 .salesFigures a{min-width:0;text-decoration:none;color:#111214;padding:3px 4px}
 .salesFigures a+a{border-left:1px solid #e3e6ea}
 .salesFigures strong,.recovered strong{font-weight:600;font-size:clamp(25px,2.28vw,35px);line-height:1.18;letter-spacing:-.047em;display:block}
-.salesFigures a:hover strong,.recovered:hover b{color:#2454cf}
+.salesFigures a:hover strong,.recovered:hover b{color:#2857dc}
 .salesFigures span{font-size:14px;line-height:1.4;color:#575d67;margin-top:6px;display:block;letter-spacing:-.01em}
 .featureRow{margin-top:14px}
 .recovered{display:flex;gap:24px;align-items:center;padding:24px 26px;border-radius:18px;border:1px solid #e3e6ea;text-decoration:none;color:#111214;margin:16px 0 20px}

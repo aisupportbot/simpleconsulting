@@ -108,7 +108,7 @@
     svg.setAttribute('class', 'scm-trend');
     svg.setAttribute('viewBox', '0 0 120 46');
     svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = '<defs><linearGradient id="scmTrendFade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></linearGradient></defs>' +
+    svg.innerHTML = '<defs><linearGradient id="scmTrendFade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2857dc"/><stop offset="1" stop-color="#2857dc" stop-opacity="0"/></linearGradient></defs>' +
       '<path class="area" d="' + trendPath + ' L118 46 L2 46 Z"/><path class="line" d="' + trendPath + '"/>' +
       '<circle cx="118" cy="4" r="3.5"/><circle class="pulse" cx="118" cy="4" r="3.5"/>';
     card.appendChild(svg);

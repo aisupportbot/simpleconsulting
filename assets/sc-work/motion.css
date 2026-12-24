@@ -3,16 +3,16 @@
 .scm-grow{margin:14px 0 2px}
 .scm-grow-track{position:relative;height:8px;border-radius:99px;background:#eef0f3;overflow:hidden}
 .scm-grow-start{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#c9ccd2}
-.scm-grow-fill{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:99px;background:linear-gradient(90deg,#111214,#2f6bff);transform-origin:left center;transform:scaleX(1)}
+.scm-grow-fill{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:99px;background:linear-gradient(90deg,#111214,#2857dc);transform-origin:left center;transform:scaleX(1)}
 .scm-grow-meta{display:flex;justify-content:space-between;margin-top:7px;font-size:12px;color:#64676d;font-variant-numeric:tabular-nums}
 .scm-grow-meta b{color:#111214;font-weight:600}
 .scm-anim .scm-grow-fill{transform:scaleX(var(--scm-from,0))}
 .scm-anim.scm-in .scm-grow-fill{transform:scaleX(1);transition:transform 1.5s cubic-bezier(.2,.7,.1,1) .15s}
 .work-invite{position:relative}
 .scm-trend{position:absolute;top:22px;right:22px;width:120px;height:46px;pointer-events:none;opacity:.95}
-.scm-trend path.line{fill:none;stroke:#2f6bff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.scm-trend path.line{fill:none;stroke:#2857dc;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .scm-trend path.area{fill:url(#scmTrendFade);opacity:.18}
-.scm-trend circle{fill:#2f6bff}
+.scm-trend circle{fill:#2857dc}
 .scm-anim .scm-trend path.line{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
 .scm-anim .scm-trend path.area,.scm-anim .scm-trend circle{opacity:0}
 .scm-anim.scm-in .scm-trend path.line{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.6,.2,1) .2s}
