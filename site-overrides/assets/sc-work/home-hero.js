@@ -7,7 +7,7 @@
   // Weekly log: the statuses fill in once, then the finished week stays. No looping, and the text never fades.
   document.querySelectorAll('[data-week]').forEach(card => {
     const rows = [...card.querySelectorAll('.wk-row')], ring = card.querySelector('.wk-ring-fg');
-    const pct = card.querySelector('[data-pct]'), sum = card.querySelector('[data-sum]'), replay = card.querySelector('.wk-replay');
+    const pct = card.querySelector('[data-pct]'), sum = card.querySelector('[data-sum]');
     const label = {queued: 'Queued', progress: 'In progress', done: 'Done', ask: 'Needs your OK'};
     const set = (row, st) => { const b = row.querySelector('.wk-status'); b.className = 'wk-status ' + (st === 'queued' ? '' : st); b.querySelector('em').textContent = label[st]; };
     const tally = () => {
@@ -22,7 +22,7 @@
     let run = 0;
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const play = async () => {
-      const me = ++run; replay.hidden = true;
+      const me = ++run;
       rows.forEach(r => { r.classList.remove('active'); set(r, 'queued'); }); tally(); await wait(450);
       for (const r of rows) {
         if (me !== run) return;
@@ -30,11 +30,10 @@
         if (me !== run) return;
         set(r, r.dataset.final); tally(); await wait(260);
       }
-      finish(); replay.hidden = false;
+      finish();
     };
     let started = false;
     seen(card, on => { if (on && !started && card.offsetParent) { started = true; play(); } }, .35);
-    replay.addEventListener('click', play);
     card.addEventListener('week:play', play);
   });
 
