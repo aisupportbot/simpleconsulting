@@ -75,3 +75,10 @@ a.result-card .cw-extra{margin-top:auto;padding-top:14px;font-size:14px;font-wei
 @media(max-width:760px){.cv .cv-week .week-layout{gap:26px}.cv .cv-week .wk-row{grid-template-columns:34px 1fr auto;gap:10px;padding:11px 16px}.cv .cv-week .wk-row .wk-status{grid-column:auto;margin:0;justify-self:end}.cv .cv-week .wk-task small{display:none}.cv .cv-week .wk-head{padding:14px 16px}}
 @media(max-width:350px){.cv .cv-week .wk-status em{font-size:11px}.cv .cv-week .wk-status{padding:4px 8px 4px 6px;gap:5px}}
 @media(max-width:760px){.cv .cv-week .wk-head strong{font-size:14px;line-height:1.3}.cv .cv-week .wk-head div>span{display:block;line-height:1.35;margin-top:3px}.cv .cv-week .wk-ring span{display:grid!important;margin:0!important}}
+/* Phones: the result comes before the film */
+@media(max-width:840px){.cv-film .featureStory{order:-1}.cv-film.featureRow{gap:22px!important;margin-top:22px}}
+.cv-also{margin:24px 0 0;font-size:14px;line-height:1.9;color:var(--muted)}
+.cv-also a{color:#111214;text-decoration:underline;text-decoration-color:#c3c7ce;text-underline-offset:4px}
+.cv-also a:hover{text-decoration-color:currentColor}
+.cv-also+.cv-allserv{margin-top:14px}
+@media(max-width:560px){.cv-also{line-height:2.3}}
