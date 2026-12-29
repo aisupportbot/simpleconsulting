@@ -11,7 +11,7 @@
   if (Object.hasOwn(services, key)) {
     field('channel').value = key;
     if (document.getElementById('contact-heading')) document.getElementById('contact-heading').textContent = 'Let’s talk about your ' + services[key] + '.';
-    if (document.getElementById('contact-intro')) document.getElementById('contact-intro').textContent = 'Describe what you would like help with, or book a free 30-minute call with Scott. Tell me what is happening and we will work out a useful next step.';
+    if (document.getElementById('contact-intro')) document.getElementById('contact-intro').textContent = 'Describe what you would like help with, or book a free 30-minute call with me. Tell me what is happening and we will work out a useful next step.';
   }
   // Arriving from the diagnostic page or a package card: start the message for them.
   const packages = {'walmart-launch':'Walmart.ca Marketplace launch','bestbuy-onboarding':'Best Buy Marketplace onboarding','retail-vendor':'Costco.ca and retail vendor onboarding','amazon-launch':'Amazon.ca launch'};

@@ -36,3 +36,34 @@ a.result-card .cw-extra{margin-top:auto;padding-top:14px;font-size:14px;font-wei
 .cv-facts b{color:#111214;font-weight:600}
 .cv .about-links{margin-top:22px}
 @media(max-width:560px){.cv-facts li{grid-template-columns:110px 1fr;font-size:15px}}
+/* Trimmed homepage */
+.cv .scm-trend{display:none}
+.cv-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cv-three .work-invite{height:100%}
+.cv-three .work-figure{font-size:clamp(28px,2.7vw,38px)!important;white-space:nowrap}
+.cv-allserv{margin-top:24px}
+.cv-start{padding:clamp(48px,6vw,88px) 0;background:#f7f8fa;border-top:1px solid #e9ebef;scroll-margin-top:80px}
+.cv-start .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:start}
+.cv-start h2{margin:0;font-size:clamp(30px,3.4vw,48px);line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+.cv-start h2+p{font-size:17px;line-height:1.55;color:#565b65;margin:16px 0 26px;max-width:30em}
+.cv-start .cv-alt{font-size:15px;line-height:1.6;color:#565b65;margin:26px 0 0}
+.cv-start .cv-alt a{color:#2857dc;font-weight:600;text-underline-offset:3px}
+.cv-form{background:#fff;border:1px solid #e2e4ea;border-radius:16px;padding:clamp(20px,2.6vw,34px)}
+.cv-form h3{margin:0 0 18px;font-size:21px;letter-spacing:-.03em}
+.cv-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cv-form .cv-f{margin:0 0 16px}
+.cv-form label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+.cv-form input:not([type=hidden]),.cv-form textarea{display:block;width:100%;font:inherit;font-size:16px;color:#111214;background:#fff;border:1px solid #c9cdd5;border-radius:10px;padding:12px 13px;min-height:48px}
+.cv-form textarea{min-height:120px;resize:vertical}
+.cv-form input:focus,.cv-form textarea:focus{outline:none;border-color:#2857dc;box-shadow:0 0 0 1px #2857dc}
+.cv-form [aria-invalid=true]{border-color:#a12121}
+.cv-form .error{font-size:14px;color:#a12121;margin:5px 0 0}
+.cv-form .btn{width:100%;justify-content:center;border:0;cursor:pointer;margin-top:4px}
+.cv-form .status{font-size:14px;margin:10px 0 0;min-height:0}
+.cv-form .status:empty{display:none}
+.cv-form .cv-small{font-size:13px;line-height:1.5;color:#64676d;margin:12px 0 0}
+.cv-form #copy-enquiry{display:none}
+.cv-form .status.error~#copy-enquiry{display:flex;background:#fff;color:#111214;border:1px solid #c9cdd5;margin-top:12px}
+.cv-form .copy-fallback{margin-top:12px}.cv-form [hidden]{display:none!important}
+@media(max-width:900px){.cv-three{grid-template-columns:minmax(0,1fr)}.cv-start .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.cv-start .btn{width:100%;justify-content:center}}

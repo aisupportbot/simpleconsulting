@@ -20,3 +20,14 @@
   const bar = document.querySelector('.mobile-cta'), main = document.querySelector('.hero .hero-actions .btn');
   if (bar && main) io(main, on => bar.classList.toggle('is-away', on), { threshold: .6 });
 })();
+// Homepage enquiry form: its script and spam check load only when the form is close to the screen.
+(() => {
+  const form = document.getElementById('leadform');
+  if (!form) return;
+  let done = false;
+  const load = () => { if (done) return; done = true; const s = document.createElement('script'); s.src = '/assets/contact.js'; document.body.append(s); };
+  form.addEventListener('focusin', load, { once: true });
+  if (!('IntersectionObserver' in window)) return load();
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { load(); io.disconnect(); } }, { rootMargin: '900px 0px' });
+  io.observe(form);
+})();
