@@ -22,3 +22,4 @@
 @keyframes scmPulse{0%{r:3.5;opacity:.6}80%{r:11;opacity:0}100%{r:11;opacity:0}}
 @media(max-width:700px){.scm-trend{width:84px;height:34px;top:18px;right:18px}}
 @media(prefers-reduced-motion:reduce){.scm-anim .scm-grow-fill{transform:scaleX(1)!important;transition:none!important}.scm-anim .scm-trend path.line{stroke-dashoffset:0!important;transition:none!important}.scm-anim .scm-trend path.area,.scm-anim .scm-trend circle{opacity:1!important}.scm-trend circle.pulse{display:none}}
+@media(max-width:560px){.scm-trend{display:none}}

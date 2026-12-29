@@ -19,30 +19,9 @@
     return '$' + d.toFixed(dec) + unit;
   }
 
-  // Count a text node from 0 (or a start value) up to its final value.
-  function countUp(el, finalText, from, dur) {
-    var target = toNum(finalText);
-    if (target === null) return;
-    var plus = /\+/.test(finalText) ? '+' : '';
-    var pct = /%/.test(finalText);
-    var money = /\$/.test(finalText);
-    var unitLike = finalText.replace(/[^KMkm.\d]/g, '');
-    var start = performance.now();
-    function frame(t) {
-      var p = Math.min(1, (t - start) / dur);
-      var e = 1 - Math.pow(1 - p, 3);
-      var v = from + (target - from) * e;
-      var txt;
-      if (pct) txt = v.toFixed(1) + '%';
-      else if (money) txt = fmtMoney(v, unitLike);
-      else {
-        var unit = /M/i.test(unitLike) ? 'M' : /K/i.test(unitLike) ? 'K' : '';
-        txt = Math.round(unit === 'M' ? v / 1e6 : unit === 'K' ? v / 1e3 : v) + unit;
-      }
-      el.textContent = (p < 1 ? txt + plus : finalText);
-      if (p < 1) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
+  // Sales figures show their final value straight away. They never count through wrong amounts.
+  function countUp(el, finalText) {
+    el.textContent = finalText;
   }
 
   // Wrap visible text so it can animate, while a hidden copy keeps the final value for assistive tech.

@@ -708,7 +708,7 @@ p,li{text-wrap:pretty}
 .more-details .qualify{border:0;border-top:1px solid var(--line);border-radius:0 0 16px 16px;margin:0}
 
 /* Email me these results */
-.results-email{margin-top:22px;padding:22px 22px 16px;border:1px solid var(--line);border-radius:18px;background:#fafbfc}
+.results-email{box-sizing:border-box;flex:1 1 100%;min-width:0;max-width:100%;margin-top:22px;padding:22px 22px 16px;border:1px solid var(--line);border-radius:18px;background:#fafbfc}
 .results-email .re-title{margin:0;font-weight:600;color:var(--ink)}
 .results-email .re-sub{margin:4px 0 14px;font-size:.88rem;color:var(--text)}
 .results-email .re-row{display:flex;gap:8px}
