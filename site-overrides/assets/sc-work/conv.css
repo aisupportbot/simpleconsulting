@@ -67,3 +67,11 @@ a.result-card .cw-extra{margin-top:auto;padding-top:14px;font-size:14px;font-wei
 .cv-form .copy-fallback{margin-top:12px}.cv-form [hidden]{display:none!important}
 @media(max-width:900px){.cv-three{grid-template-columns:minmax(0,1fr)}.cv-start .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.cv-start .btn{width:100%;justify-content:center}}
+
+/* Shorter weekly log: plays once, then rests */
+.cv .cv-week .week-copy .label{font-size:11px;letter-spacing:.09em}
+.cv .week-card.finished .wk-ic{animation:none!important}
+.cv .week-card.finished .wk-status.progress .wk-ic{border-right-color:#2857dc40}
+@media(max-width:760px){.cv .cv-week .week-layout{gap:26px}.cv .cv-week .wk-row{grid-template-columns:34px 1fr auto;gap:10px;padding:11px 16px}.cv .cv-week .wk-row .wk-status{grid-column:auto;margin:0;justify-self:end}.cv .cv-week .wk-task small{display:none}.cv .cv-week .wk-head{padding:14px 16px}}
+@media(max-width:350px){.cv .cv-week .wk-status em{font-size:11px}.cv .cv-week .wk-status{padding:4px 8px 4px 6px;gap:5px}}
+@media(max-width:760px){.cv .cv-week .wk-head strong{font-size:14px;line-height:1.3}.cv .cv-week .wk-head div>span{display:block;line-height:1.35;margin-top:3px}.cv .cv-week .wk-ring span{display:grid!important;margin:0!important}}
